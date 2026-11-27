@@ -64,3 +64,7 @@ footer .guestbook-add{background:#e3ecf6}
 .home-page .recruiting-layout .profile h2{grid-column:2;grid-row:1;margin:0}
 .home-page .recruiting-layout .profile-studies{grid-column:1/-1;margin:0}
 .home-page .recruiting-layout .bio{grid-column:1/-1;margin:0}
+/* Preserve the original photo while displaying it exactly 90 degrees clockwise. */
+.aviary-page .clockwise-photo{position:relative;aspect-ratio:4/3;overflow:hidden;max-width:900px}
+.aviary-page .clockwise-photo img{position:absolute;width:75%;height:133.333333%;max-width:none;max-height:none;left:12.5%;top:-16.666667%;object-fit:contain;transform:rotate(90deg);margin:0}
+.compact-index .index-thumbnail img.clockwise-thumbnail{width:75%;height:133.333333%;left:12.5%;top:-16.666667%;right:auto;bottom:auto;object-fit:contain;transform:rotate(90deg)}
