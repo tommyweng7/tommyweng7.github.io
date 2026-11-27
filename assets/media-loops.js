@@ -8,3 +8,9 @@ document.querySelectorAll('[data-video-loop]').forEach(video=>{
  const update=()=>{if(reduced.matches){video.pause();video.controls=true;}else{video.controls=false;video.play().catch(()=>{video.controls=true;});}};
  reduced.addEventListener('change',update);update();
 });
+
+// Seek the initial viewing position once; visitors can still scrub back to zero.
+document.querySelectorAll('video[data-start-time]').forEach(video=>{
+ const seek=()=>{const start=Number(video.dataset.startTime);if(Number.isFinite(start)&&start>=0&&start<video.duration)video.currentTime=start;};
+ if(video.readyState>=1)seek();else video.addEventListener('loadedmetadata',seek,{once:true});
+});
