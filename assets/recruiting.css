@@ -68,3 +68,12 @@ footer .guestbook-add{background:#e3ecf6}
 .aviary-page .clockwise-photo{position:relative;aspect-ratio:4/3;overflow:hidden;max-width:900px}
 .aviary-page .clockwise-photo img{position:absolute;width:75%;height:133.333333%;max-width:none;max-height:none;left:12.5%;top:-16.666667%;object-fit:contain;transform:rotate(90deg);margin:0}
 .compact-index .index-thumbnail img.clockwise-thumbnail{width:75%;height:133.333333%;left:12.5%;top:-16.666667%;right:auto;bottom:auto;object-fit:contain;transform:rotate(90deg)}
+/* Portrait photographs: show the complete rotated image, including in previews. */
+.table-story-photo a{aspect-ratio:3/4!important}
+.table-story-photo img{object-fit:contain;object-position:center!important}
+.table-story-photo a:hover img{transform:none}
+.table-stage-photos,.craft-stage-2 .table-stage-photos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin-inline:auto;gap:24px;align-items:start}
+.craft-stage-0 .table-story-photo-2,.craft-stage-2 .table-story-photo-0{grid-column:auto;grid-row:auto;width:100%;justify-self:stretch}
+.compact-index #woodworking-table .index-thumbnail,.compact-index #paintings .index-thumbnail{aspect-ratio:3/4}
+.compact-index #woodworking-table .index-thumbnail img,.compact-index #paintings .index-thumbnail img{object-fit:contain}
+@media(max-width:650px){.table-stage-photos,.craft-stage-2 .table-stage-photos{grid-template-columns:1fr;max-width:480px}}
