@@ -1,18 +1,36 @@
-/* Compact project indexes: image-led, equal-width tiles with shared rules. */
-.index-page .inner-hero .header-inner{min-height:64px;padding-block:12px}.index-page .inner-hero .logo{height:34px;width:44px}.compact-index{max-width:1280px!important;padding:20px 32px 0!important;margin-inline:auto}.compact-index .portfolio-feed{width:100%;min-width:0}.compact-index .breadcrumb{font-size:.875rem;margin-bottom:8px}.compact-index .page-heading{margin:8px 0 18px!important;padding:0!important}.compact-index .page-heading h1{font-size:clamp(2rem,3vw,2.8rem);line-height:1.1;margin:0}.project-index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid #9eacbc;border-left:1px solid #9eacbc;align-items:stretch}.compact-index .research-list-card,.compact-index .booth-card,.compact-index .paintings-section{margin:0;padding:0;border:0;border-right:1px solid #9eacbc;border-bottom:1px solid #9eacbc;min-width:0;background:#ffffff8f}.compact-index .research-list-card>a,.compact-index .booth-card>a{height:100%;display:flex;flex-direction:column;gap:0;align-items:stretch;padding:0;border:0;color:#111;text-decoration:none}.compact-index .research-list-image,.compact-index .booth-card>a>img,.compact-index .booth-card>a>video,.compact-index .booth-card .booth-collage{display:block;width:100%;height:170px;min-height:170px;max-height:170px;aspect-ratio:auto;overflow:hidden;margin:0;border:0;border-bottom:1px solid #9eacbc;background:#edf2f8}.compact-index .research-list-image img{height:100%;width:100%;object-fit:contain}.compact-index .booth-card>a>img,.compact-index .booth-card>a>video{object-fit:cover}.compact-index .booth-card .booth-collage{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:2px}.compact-index .research-list-card>a>div:last-child,.compact-index .booth-card>a>div:last-child:not(.booth-collage){padding:12px 14px 15px;min-width:0}.compact-index .eyebrow{font-size:.875rem!important;line-height:1.4;letter-spacing:0;color:#364354!important;display:block}.compact-index .research-list-card h2,.compact-index .booth-card h2,.compact-index .paintings-section h2{font:600 1.35rem/1.18 var(--display);letter-spacing:-.025em;margin:7px 0 8px;color:#111!important}.compact-index .research-list-card p,.compact-index .booth-card p{font-size:1rem;line-height:1.45;margin:0;color:#20262e!important}.compact-index .research-list-card .text-link,.compact-index .booth-card .text-link{display:none}.compact-index :is(.research-list-card,.booth-card)>a:hover h2{text-decoration:underline;text-underline-offset:4px}.compact-index :is(.research-list-card,.booth-card)>a:focus-visible{outline:3px solid #193858;outline-offset:-3px}.compact-index .paintings-section{display:flex;flex-direction:column}.compact-index .paintings-section header{order:2;margin:0;padding:12px 14px 0}.compact-index .paintings-section h2{margin:7px 0}.compact-index .paintings-pair{order:1;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;max-width:none;margin:0;background:#edf2f8;border-bottom:1px solid #9eacbc}.compact-index .paintings-pair figure{margin:0;min-width:0}.compact-index .paintings-pair img{height:170px;width:100%;object-fit:contain}.compact-index .paintings-pair figcaption{font-size:.875rem;margin:8px 10px 10px;line-height:1.4}.compact-index .paintings-section header .eyebrow{font-size:.875rem}.compact-index .paintings-section header>span{font-size:.875rem}.compact-index .booth-card .table-collage-main{grid-row:1/3}@media(min-width:1100px){.art-index-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:721px) and (max-width:1099px){.project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.compact-index{padding:18px 16px 0!important}.project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-index .research-list-image,.compact-index .booth-card>a>img,.compact-index .booth-card>a>video,.compact-index .booth-card .booth-collage{height:125px;min-height:125px;max-height:125px}.compact-index .research-list-card>a>div:last-child,.compact-index .booth-card>a>div:last-child:not(.booth-collage){padding:10px}.compact-index .research-list-card h2,.compact-index .booth-card h2,.compact-index .paintings-section h2{font-size:1.125rem;line-height:1.2}.compact-index .paintings-pair img{height:125px}.compact-index .eyebrow{font-size:.875rem!important}.compact-index .research-list-card p,.compact-index .booth-card p{font-size:1rem;line-height:1.4}}@media(max-width:370px){.project-index-grid{grid-template-columns:1fr}}
-
-@media(min-width:721px){.compact-index .paintings-pair img{height:132px}.compact-index .paintings-pair{min-height:170px}}
-/* One full frame per tile; shared image cycles never create a collage. */
-.compact-index .index-thumbnail{position:relative;display:block;flex:none;width:100%;height:170px;min-height:170px;overflow:hidden;background:#edf2f8;border-bottom:1px solid #9eacbc;padding:0!important;isolation:isolate}
-.compact-index .research-list-image .index-thumbnail{height:100%;min-height:0;border:0}
-.compact-index .index-thumbnail img,.compact-index .index-thumbnail video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;max-height:none;transition:opacity .65s ease;transform:none}
-.compact-index .index-thumbnail img{opacity:0}.compact-index .index-thumbnail img.is-current{opacity:1}
-.compact-index .index-thumbnail.contain img{object-fit:contain}
-.compact-index .paintings-section>.index-thumbnail{order:1}.compact-index .paintings-section header{padding-bottom:14px}
-.compact-index .paintings-section p{font-size:1rem;line-height:1.4;margin:7px 0 0}.compact-index .paintings-section a{color:#20262e}
+/* Shared thumbnail gallery for Research, Projects, and Art. */
+.index-page .inner-hero .header-inner{min-height:64px;padding-block:12px}
+.index-page .inner-hero .logo{height:34px;width:44px}
+.compact-index{max-width:1360px!important;padding:20px 32px 0!important;margin-inline:auto}
+.compact-index .portfolio-feed{width:100%;min-width:0}
+.compact-index .breadcrumb{font-size:.875rem;margin-bottom:8px}
+.compact-index .page-heading{margin:8px 0 22px!important;padding:0!important}
+.compact-index .page-heading h1{font-size:clamp(2rem,3vw,2.8rem);line-height:1.1;margin:0}
+.compact-index .project-index-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch;border:0;margin:0}
+.compact-index :is(.research-list-card,.booth-card,.paintings-section){min-width:0;margin:0;padding:0;border:1px solid #b6c2d0;background:#ffffffd9;transition:transform .18s ease,border-color .18s ease;overflow:hidden}
+.compact-index :is(.research-list-card,.booth-card)>a{display:flex;flex-direction:column;align-items:stretch;height:100%;gap:0;margin:0;padding:0;border:0;color:#111;text-decoration:none}
+.compact-index .research-list-image{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:4/3;overflow:hidden;margin:0;padding:0;border:0;background:#eaf0f7}
+.compact-index .index-thumbnail{position:relative;display:block;flex:none;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:4/3;overflow:hidden;margin:0;padding:0!important;background:#eaf0f7;border:0;border-bottom:1px solid #c6cfdb;isolation:isolate}
+.compact-index .research-list-image .index-thumbnail{width:100%;height:100%;aspect-ratio:auto}
+.compact-index .index-thumbnail img,.compact-index .index-thumbnail video{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;transform:none;transition:opacity .65s ease}
+.compact-index .index-thumbnail img{opacity:0}
+.compact-index .index-thumbnail img.is-current{opacity:1}
+.compact-index .index-thumbnail.contain img,.compact-index .index-thumbnail video{object-fit:contain}
+.compact-index .research-list-card>a>div:last-child,.compact-index .booth-card>a>div:last-child{padding:12px 14px 15px;min-width:0}
+.compact-index .eyebrow{display:block;font-size:.875rem!important;line-height:1.4;letter-spacing:0;color:#364354!important}
+.compact-index :is(.research-list-card,.booth-card,.paintings-section) h2{font:600 1.2rem/1.2 var(--display);letter-spacing:-.025em;margin:7px 0 8px;color:#111!important}
+.compact-index :is(.research-list-card,.booth-card) p{font-size:1rem;line-height:1.4;margin:0;color:#20262e!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.compact-index :is(.research-list-card,.booth-card) .text-link{display:none}
+.compact-index :is(.research-list-card,.booth-card):hover{border-color:#405d7c;transform:translateY(-2px)}
+.compact-index :is(.research-list-card,.booth-card)>a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.compact-index :is(.research-list-card,.booth-card)>a:focus-visible{outline:3px solid #193858;outline-offset:-3px}
+.compact-index .paintings-section{display:flex;flex-direction:column}
+.compact-index .paintings-section>.index-thumbnail{order:0}
+.compact-index .paintings-section header{order:1;margin:0;padding:12px 14px 15px}
+.compact-index .paintings-section p{font-size:1rem;line-height:1.4;margin:7px 0 0}
+.compact-index .paintings-section a{color:#20262e}
 .animation-learning-note{font-size:1rem;line-height:1.6;max-width:70ch;margin:20px 0 30px}
-@media(max-width:720px){.compact-index .index-thumbnail{height:125px;min-height:125px}}
-@media(prefers-reduced-motion:reduce){.compact-index .index-thumbnail img{transition:none}}
-.compact-index .index-thumbnail video{object-fit:contain}
-
-@media(min-width:1100px){.compact-index .research-list:has(>#sondial){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1099px){.compact-index .project-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.compact-index{padding:18px 16px 0!important}.compact-index .project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compact-index .research-list-card>a>div:last-child,.compact-index .booth-card>a>div:last-child,.compact-index .paintings-section header{padding:10px}.compact-index :is(.research-list-card,.booth-card,.paintings-section) h2{font-size:1.125rem}}
+@media(max-width:350px){.compact-index .project-index-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.compact-index .index-thumbnail img,.compact-index :is(.research-list-card,.booth-card,.paintings-section){transition:none}.compact-index :is(.research-list-card,.booth-card):hover{transform:none}}
