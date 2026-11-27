@@ -14,3 +14,5 @@
 @media(max-width:720px){.compact-index .index-thumbnail{height:125px;min-height:125px}}
 @media(prefers-reduced-motion:reduce){.compact-index .index-thumbnail img{transition:none}}
 .compact-index .index-thumbnail video{object-fit:contain}
+
+@media(min-width:1100px){.compact-index .research-list:has(>#sondial){grid-template-columns:repeat(3,minmax(0,1fr))}}
