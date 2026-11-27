@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /directions/
+Disallow: /tech-concepts/
+Sitemap: https://tommyweng7.github.io/sitemap.xml
