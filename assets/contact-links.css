@@ -1,0 +1,12 @@
+.home-page .recruiting-layout .profile-actions .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:4px 0 0;padding:0}
+.home-page .recruiting-layout .profile-actions .contact-links .contact-button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:46px;margin:0;padding:11px 13px;border:1px solid #29426a;border-radius:5px;background:#122b53;color:#f3f7fd;font-size:.875rem;font-weight:500;line-height:1.25;letter-spacing:0;text-align:left;text-decoration:none;box-shadow:none;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.home-page .recruiting-layout .profile-actions .contact-links .resume-button{grid-column:1/-1;min-height:54px;padding-inline:15px;margin-bottom:3px;font-size:1rem;font-weight:600}
+.contact-links .contact-icon{width:19px;height:19px;flex:0 0 19px;opacity:.9}
+.contact-links .contact-label{white-space:nowrap}.contact-links .contact-format{margin-left:auto;padding:3px 6px;border:1px solid #7188a8;border-radius:3px;font-size:.7rem;font-weight:500;letter-spacing:.08em;color:#d5e4f8}
+.home-page .recruiting-layout .profile-actions .contact-links .contact-button:hover,.home-page .recruiting-layout .profile-actions .contact-links .contact-button:focus-visible{background:#fff;color:#122b53;border-color:#122b53;transform:translateY(-1px);outline-offset:3px}
+.home-page .recruiting-layout .profile-actions .contact-links .contact-button:active{transform:translateY(0)}
+.contact-links .resume-button:hover .contact-format,.contact-links .resume-button:focus-visible .contact-format{color:#122b53;border-color:#a6bad4}
+@media(max-width:380px){.home-page .recruiting-layout .profile-actions .contact-links .contact-button{gap:8px;padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){.home-page .recruiting-layout .profile-actions .contact-links .contact-button{transition:none;transform:none}}
+/* The profile scrolls with the page, keeping every contact link fully visible. */
+.home-page .recruiting-layout .profile{max-height:none;overflow:visible}
