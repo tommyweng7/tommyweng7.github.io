@@ -7,7 +7,7 @@ const ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const shapes=[];
 let advance=0;
-for(const letter of 'TOM WENG'){
+for(const letter of 'TOMMY WENG'){
   if(letter===' '){advance+=390;continue;}
   const offset=advance;
   shapes.push(glyphs[letter].map(path=>{

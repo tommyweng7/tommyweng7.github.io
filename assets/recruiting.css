@@ -100,3 +100,28 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{position:relative;border-color:#2878ed;box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26;animation:sigep-aura 2.6s ease-in-out infinite}
 @keyframes sigep-aura{0%,100%{box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26}50%{box-shadow:0 0 0 2px #2478f5e6,0 0 22px 7px #2478f5b3,0 0 46px 16px #3488ff73,0 0 76px 24px #4c9aff38}}
 @media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{animation:none}}
+
+/* Keep the music-history story readable alongside compact photo galleries. */
+.sigep-booth-page .booth-section-grid{max-width:720px;gap:16px}
+.sigep-booth-page .booth-section>figure{max-width:520px}
+.sigep-booth-page .booth-team>figure{max-width:440px}
+.sigep-booth-page .booth-photo-frame:not(.booth-section-crop):not(.booth-crop-team):not(.booth-crop-board) img{max-height:320px;object-fit:contain}
+.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid{grid-auto-rows:300px;gap:16px}
+.sigep-booth-page #brotherboard>.booth-section-grid:last-child{max-width:720px;grid-template-columns:1fr 1fr}
+.sigep-booth-page .booth-team-lead{max-width:820px;grid-template-columns:1.2fr .8fr}
+.sigep-booth-page .booth-contribution{margin-top:16px}
+.sigep-booth-page .booth-photo figcaption{font-size:.875rem}
+@media(max-width:650px){.sigep-booth-page .booth-section-grid,.sigep-booth-page .booth-section>figure{max-width:360px}.sigep-booth-page .booth-team-lead{grid-template-columns:1fr}.sigep-booth-page .booth-team-tour{max-width:320px}.sigep-booth-page #brotherboard>.booth-section-grid:last-child{grid-template-columns:1fr}.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo{width:100%}}
+
+/* Compact photos keep the contribution narrative in view. */
+.sigep-booth-page .booth-contributions-title{font-size:1.3rem;margin:22px 0 12px}.sigep-booth-page .booth-contributions{padding-left:22px;margin:0;font-size:1rem;line-height:1.6}.sigep-booth-page .booth-contributions li+li{margin-top:8px}
+.sigep-booth-page .booth-section-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;gap:16px;align-items:start}
+.sigep-booth-page .booth-photo,.sigep-booth-page .booth-section>figure,.sigep-booth-page .booth-team>figure{max-width:240px;width:100%}
+.sigep-booth-page .booth-photo-frame{max-height:180px}
+.sigep-booth-page .booth-photo-frame:not(.booth-section-crop):not(.booth-crop-team):not(.booth-crop-board) img{max-height:180px;object-fit:contain}
+.sigep-booth-page .booth-team-tour{max-width:240px}
+.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
+.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid>.booth-photo{height:auto;display:block}
+.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo-frame{height:160px;aspect-ratio:auto}
+.sigep-booth-page #brotherboard>.booth-section-grid:last-child{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
+@media(max-width:650px){.sigep-booth-page .booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-grid:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:14px}.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo-frame{height:120px}.sigep-booth-page .booth-photo figcaption{line-height:1.4}}
