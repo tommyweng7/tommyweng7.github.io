@@ -15,23 +15,23 @@ if(board){
   const bolts=[];
   if(document.body.classList.contains('home-page')){
     const group=document.createElementNS('http://www.w3.org/2000/svg','g');group.setAttribute('class','circuit-bolts');board.append(group);
-    for(let i=0;i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('opacity','0');group.append(path);bolts.push(path);}
+    for(let i=0;i<3;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('opacity','0');group.append(path);bolts.push(path);}
   }
   let frame=0,last=0,elapsed=0,visible=false;
   let paused=reduced.matches||toggle?.getAttribute('aria-pressed')==='true';
   function draw(){
     bolts.forEach((bolt,i)=>{
-      const clock=elapsed+i*3.1,phase=clock%6.8;
-      if(phase>1.05||reduced.matches){bolt.setAttribute('opacity','0');return;}
-      const cycle=Math.floor(clock/6.8),signal=signals[(cycle*7+i*9+3)%signals.length],progress=phase/1.05;
-      const start=progress*Math.max(0,signal.length-135),points=[];
+      const clock=elapsed+i*1.4,phase=clock%4.2;
+      if(phase>1.3||reduced.matches){bolt.setAttribute('opacity','0');return;}
+      const cycle=Math.floor(clock/4.2),signal=signals[(cycle*7+i*9+3)%signals.length],progress=phase/1.3;
+      const start=progress*Math.max(0,signal.length-180),points=[];
       for(let j=0;j<=14;j++){
-        const at=Math.min(signal.length,start+j*9),p=signal.path.getPointAtLength(at),q=signal.path.getPointAtLength(Math.min(signal.length,at+1));
-        const length=Math.hypot(q.x-p.x,q.y-p.y)||1,jitter=j===0||j===14?0:(j%2?1:-1)*3.8;
+        const at=Math.min(signal.length,start+j*12),p=signal.path.getPointAtLength(at),q=signal.path.getPointAtLength(Math.min(signal.length,at+1));
+        const length=Math.hypot(q.x-p.x,q.y-p.y)||1,jitter=j===0||j===14?0:(j%2?1:-1)*5.2;
         points.push([p.x-(q.y-p.y)/length*jitter,p.y+(q.x-p.x)/length*jitter]);
       }
       bolt.setAttribute('d',points.map(([x,y],j)=>`${j?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
-      bolt.setAttribute('opacity',(Math.sin(progress*Math.PI)*.92).toFixed(3));
+      bolt.setAttribute('opacity',(Math.pow(Math.sin(progress*Math.PI),.65)*.99).toFixed(3));
     });
     signals.forEach(signal=>{
       const distance=(elapsed*signal.speed+signal.phase*signal.length)%(signal.length+100);
