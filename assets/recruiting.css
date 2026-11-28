@@ -1,0 +1,81 @@
+/* Recruiting overview: preserve the portfolio identity, shorten the route to work. */
+.home-page .header-inner{min-height:40px;padding-block:10px}
+.home-page .masthead.masthead-legacy{max-width:920px;padding:0 28px 10px}
+.home-page .name-legacy canvas{aspect-ratio:6/1}
+.home-page .recruiting-layout{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:36px;max-width:1380px;padding:28px 32px 0;align-items:start}
+.home-page .recruiting-layout .profile{display:block;position:static;width:auto;max-width:none;padding:0;border:0}
+.recruiting-layout .profile-intro{display:grid;grid-template-columns:1fr;gap:14px}
+.recruiting-layout .portrait{width:100px;margin:0}
+.home-page .recruiting-layout .portrait-space{aspect-ratio:1;border-radius:50%;overflow:hidden}
+.home-page .recruiting-layout .portrait-photo{width:100%;height:100%;object-fit:cover}
+.home-page .recruiting-layout .profile h2{font-size:2rem;margin:0 0 12px}
+.home-page .recruiting-layout .profile-studies{font-size:.875rem;line-height:1.5;margin:0 0 14px}
+.home-page .recruiting-layout .profile-studies span:first-child{margin-bottom:4px}
+.home-page .recruiting-layout .bio{font-size:1rem!important;line-height:1.6;max-width:38ch;margin:0}
+.recruiting-layout .profile-actions{display:block;margin-top:18px}
+.home-page .recruiting-layout .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;font-size:.875rem}
+.home-page .recruiting-layout .contact-button{font-size:.875rem;min-height:40px;padding:10px}
+.optional-audio{margin-top:20px;font-size:.875rem;color:#253a56}
+.optional-audio summary{cursor:pointer;text-underline-offset:4px;padding-block:8px}
+.home-page .optional-audio .audio-guide{width:100%;max-width:270px;margin-top:12px!important}
+.selected-work{min-width:0}
+.home-page .selected-work .feed-header{display:block;padding-bottom:14px;margin-bottom:18px}
+.home-page .selected-work .feed-heading{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;margin:0}
+.selected-work .feed-header p{font-size:1rem;line-height:1.5;margin:7px 0 0;color:#34455b}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.featured-card{min-width:0;border:1px solid #b6c2d0;background:#ffffffdf;transition:border-color .18s}
+.featured-card>a{display:flex;flex-direction:column;height:100%;color:#142033;text-decoration:none}
+.featured-card .index-thumbnail{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#eaf0f7;border-bottom:1px solid #c6cfdb}
+.featured-card .index-thumbnail :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;transition:opacity .65s}
+.featured-card .index-thumbnail img{opacity:0}
+.featured-card .index-thumbnail img.is-current{opacity:1}
+.featured-card .index-thumbnail.contain img,.featured-card .index-thumbnail video{object-fit:contain}
+.featured-copy{padding:14px}
+.featured-copy .eyebrow{font-size:.875rem!important;line-height:1.4;color:#3b4d63!important;letter-spacing:0}
+.featured-copy h3{font:600 1.25rem/1.2 var(--display);letter-spacing:-.025em;margin:8px 0;color:#142033}
+.featured-copy p{font-size:1rem;line-height:1.45;margin:0;color:#293747}
+.featured-card:hover{border-color:#253f65}
+.featured-card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.featured-card>a:focus-visible{outline:3px solid #264c7c;outline-offset:3px}
+.project-evidence{margin:20px 0 28px;border-block:1px solid #aebcd0;background:#eef3fa}
+.project-evidence dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0}
+.project-evidence dl>div{padding:18px;min-width:0}
+.project-evidence dl>div+div{border-left:1px solid #c6cfdb}
+.project-evidence dt{font-size:.875rem;font-weight:700;color:#233a57;margin-bottom:7px}
+.project-evidence dd{font-size:1rem;line-height:1.5;margin:0;color:#172535}
+.project-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:0 0 30px}
+.project-decisions>section:only-child{grid-column:1/-1;max-width:85ch}
+.project-decisions h2{font:600 1.35rem/1.25 var(--display);margin:0 0 10px;letter-spacing:-.02em}
+.project-decisions p{font-size:1rem;line-height:1.6;margin:0}
+.project-decisions a{color:#244b77;text-underline-offset:3px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+footer .guestbook-tools{margin-left:auto;gap:8px}
+footer .guestbook-tools button{font-size:.875rem;color:#203957;border-color:#7f93ad;background:transparent}
+footer .guestbook-tools button:is(:hover,:focus-visible,[aria-pressed=true]){background:#203957;color:white}
+footer .guestbook-add{background:#e3ecf6}
+@media(max-width:1100px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .recruiting-layout{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:24px}.project-evidence dl{grid-template-columns:repeat(2,minmax(0,1fr))}.project-evidence dl>div:nth-child(3){border-left:0}.project-evidence dl>div:nth-child(n+3){border-top:1px solid #c6cfdb}}
+@media(max-width:800px){.home-page .recruiting-layout{grid-template-columns:1fr;max-width:760px;padding:24px 18px 0;gap:28px}.recruiting-layout .profile-intro{grid-template-columns:90px minmax(0,1fr);gap:18px}.recruiting-layout .portrait{width:90px}.home-page .recruiting-layout .bio{max-width:60ch}.home-page .recruiting-layout .contact-links{grid-template-columns:repeat(4,minmax(0,1fr))}.optional-audio{margin-top:10px}.home-page .masthead.masthead-legacy{padding-inline:18px}.project-decisions{grid-template-columns:1fr}footer .guestbook-tools{margin-left:0}}
+@media(max-width:480px){.featured-grid{grid-template-columns:1fr;gap:14px}.featured-card>a{display:grid;grid-template-columns:110px minmax(0,1fr)}.featured-card .index-thumbnail{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid #c6cfdb}.featured-copy{padding:12px}.featured-copy h3{font-size:1.15rem}.featured-copy p{font-size:1rem}.recruiting-layout .profile-intro{grid-template-columns:64px minmax(0,1fr);gap:14px}.recruiting-layout .portrait{width:64px}.home-page .recruiting-layout .profile h2{font-size:1.75rem}.home-page .recruiting-layout .contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}.project-evidence dl{grid-template-columns:1fr}.project-evidence dl>div+div{border-left:0;border-top:1px solid #c6cfdb}.project-evidence dl>div{padding:14px}.home-page .name-legacy canvas{aspect-ratio:5/1}}
+@media(prefers-reduced-motion:reduce){.featured-card,.featured-card .index-thumbnail :is(img,video){transition:none}}
+/* Keep the introduction compact without narrowing the mobile bio. */
+.recruiting-layout .profile-intro{grid-template-columns:64px minmax(0,1fr);gap:12px 16px;align-items:center}
+.recruiting-layout .profile-identity{display:contents}
+.recruiting-layout .portrait{width:64px;grid-column:1;grid-row:1}
+.home-page .recruiting-layout .profile h2{grid-column:2;grid-row:1;margin:0}
+.home-page .recruiting-layout .profile-studies{grid-column:1/-1;margin:0}
+.home-page .recruiting-layout .bio{grid-column:1/-1;margin:0}
+/* Preserve the original photo while displaying it exactly 90 degrees clockwise. */
+.aviary-page .clockwise-photo{position:relative;aspect-ratio:4/3;overflow:hidden;max-width:900px}
+.aviary-page .clockwise-photo img{position:absolute;width:75%;height:133.333333%;max-width:none;max-height:none;left:12.5%;top:-16.666667%;object-fit:contain;transform:rotate(90deg);margin:0}
+.compact-index .index-thumbnail img.clockwise-thumbnail{width:75%;height:133.333333%;left:12.5%;top:-16.666667%;right:auto;bottom:auto;object-fit:contain;transform:rotate(90deg)}
+/* Portrait photographs: show the complete rotated image, including in previews. */
+.table-story-photo a{aspect-ratio:3/4!important}
+.table-story-photo img{object-fit:contain;object-position:center!important}
+.table-story-photo a:hover img{transform:none}
+.table-stage-photos,.craft-stage-2 .table-stage-photos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin-inline:auto;gap:24px;align-items:start}
+.craft-stage-0 .table-story-photo-2,.craft-stage-2 .table-story-photo-0{grid-column:auto;grid-row:auto;width:100%;justify-self:stretch}
+.compact-index #woodworking-table .index-thumbnail,.compact-index #paintings .index-thumbnail{aspect-ratio:3/4}
+.compact-index #woodworking-table .index-thumbnail img,.compact-index #paintings .index-thumbnail img{object-fit:contain}
+@media(max-width:650px){.table-stage-photos,.craft-stage-2 .table-stage-photos{grid-template-columns:1fr;max-width:480px}}
+
+.pae-mse-comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0}.pae-mse-comparisons figure{margin:0;min-width:0}.pae-mse-comparisons img{display:block;width:100%;height:auto}.pae-mse-comparisons figcaption{font-size:.95rem;line-height:1.5;margin-top:.6rem}@media(max-width:700px){.pae-mse-comparisons{grid-template-columns:1fr}}
