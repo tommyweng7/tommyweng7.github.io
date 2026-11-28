@@ -157,3 +157,5 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .project-kind{display:block;font:600 .875rem/1.45 var(--body-font);color:#294d73;margin:8px 0 10px}
 @media(max-width:600px){.category-inner{padding-inline:12px!important}#site-nav .nav-link{font-size:.875rem}.compact-index .project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.compact-index .project-index-grid{grid-template-columns:1fr}}
+
+.home-page .recruiting-layout .profile>.profile-audio{margin:0 0 20px}.home-page .recruiting-layout .profile>.profile-audio .audio-guide{margin-top:0!important}
