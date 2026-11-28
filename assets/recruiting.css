@@ -161,4 +161,6 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .home-page .recruiting-layout .profile>.profile-audio{margin:0 0 20px}.home-page .recruiting-layout .profile>.profile-audio .audio-guide{margin-top:0!important}
 
 /* Undo the square training-preview squeeze for the retinal sample only. */
-.compact-index #retinal-disease-scanner .index-thumbnail img[src*="retina-sample"]{inset:50% auto auto 50%;width:100%;height:auto;aspect-ratio:1.42;object-fit:fill!important;transform:translate(-50%,-50%);clip-path:inset(7.55% 2.57% 2.19%);max-height:none}
+
+
+.home-page .selected-work .feed-header p{display:block!important;visibility:visible!important;opacity:1!important}
