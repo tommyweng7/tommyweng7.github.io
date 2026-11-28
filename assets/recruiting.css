@@ -164,3 +164,5 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 
 
 .home-page .selected-work .feed-header p{display:block!important;visibility:visible!important;opacity:1!important}
+
+.compact-index .research-list.project-index-grid{grid-auto-rows:auto!important;align-items:start}.compact-index .research-list.project-index-grid>.research-list-card{grid-row:auto!important}
