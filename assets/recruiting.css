@@ -126,10 +126,10 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .sigep-booth-page #brotherboard>.booth-section-grid:last-child{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
 @media(max-width:650px){.sigep-booth-page .booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-grid:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:14px}.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo-frame{height:120px}.sigep-booth-page .booth-photo figcaption{line-height:1.4}}
 
-/* Give Sondial a larger lead tile on the Programming index. */
-.compact-index #sondial{grid-column:span 2}
-.compact-index #sondial .research-list-image{aspect-ratio:16/10}
-.compact-index #sondial h2{font-size:1.6rem}
-.compact-index #sondial p{-webkit-line-clamp:3}
+/* Programming cards share the same dimensions. */
+
+
+
+
 .course-project-diagram{max-width:720px}.course-project-diagram img{display:block;width:100%;height:auto}
-@media(max-width:350px){.compact-index #sondial{grid-column:span 1}}
+
