@@ -97,9 +97,9 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 @keyframes booth-aura{0%,100%{box-shadow:0 0 18px 3px #5e91c634,0 0 36px 9px #7da7d415}50%{box-shadow:0 0 24px 5px #5e91c64a,0 0 44px 12px #7da7d420}}
 @media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026,.featured-card:has(>a[href="/software/sondial/"]),.compact-index #sondial{animation:none}}
 
-.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{position:relative;border-color:#2878ed;box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26;animation:sigep-aura 2.6s ease-in-out infinite}
+.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026,.compact-index #weapons-wall{position:relative;border-color:#2878ed;box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26;animation:sigep-aura 2.6s ease-in-out infinite}
 @keyframes sigep-aura{0%,100%{box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26}50%{box-shadow:0 0 0 2px #2478f5e6,0 0 22px 7px #2478f5b3,0 0 46px 16px #3488ff73,0 0 76px 24px #4c9aff38}}
-@media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{animation:none}}
+@media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026,.compact-index #weapons-wall{animation:none}}
 
 /* Keep the music-history story readable alongside compact photo galleries. */
 .sigep-booth-page .booth-section-grid{max-width:720px;gap:16px}
@@ -125,3 +125,11 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo-frame{height:160px;aspect-ratio:auto}
 .sigep-booth-page #brotherboard>.booth-section-grid:last-child{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
 @media(max-width:650px){.sigep-booth-page .booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-grid:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;gap:14px}.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid .booth-photo-frame{height:120px}.sigep-booth-page .booth-photo figcaption{line-height:1.4}}
+
+/* Give Sondial a larger lead tile on the Programming index. */
+.compact-index #sondial{grid-column:span 2}
+.compact-index #sondial .research-list-image{aspect-ratio:16/10}
+.compact-index #sondial h2{font-size:1.6rem}
+.compact-index #sondial p{-webkit-line-clamp:3}
+.course-project-diagram{max-width:720px}.course-project-diagram img{display:block;width:100%;height:auto}
+@media(max-width:350px){.compact-index #sondial{grid-column:span 1}}
