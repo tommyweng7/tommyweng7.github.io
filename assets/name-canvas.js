@@ -110,3 +110,6 @@ window.addEventListener('resize',measureText,{passive:true});
 document.fonts.ready.then(measureText);
 new ResizeObserver(resize).observe(canvas);
 resize();run();
+
+// Let the name's perspective settle into view after the project montage.
+document.addEventListener('portfolio-intro-complete',()=>{start=0;intro=reduced.matches?1:0;run();});
