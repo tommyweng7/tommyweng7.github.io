@@ -93,3 +93,18 @@
 .stereo-keys .stereo-play,.is-playing .stereo-keys .stereo-play{background:#dc352a;border-color:#dc352a;color:#fff}
 .stereo-keys .stereo-play:hover,.is-playing .stereo-keys .stereo-play:hover{background:#fff;border-color:#dc352a;color:#111}
 .stereo-keys .stereo-play:active{background:#b82720;color:#fff}
+
+/* Compact, always-visible profile audio bar. */
+.home-page .profile-audio{margin:0 0 16px}
+.home-page .profile-audio .audio-guide{margin-top:0!important;max-width:none}
+.profile-audio .audio-invite{margin:0 0 7px}
+.profile-audio .stereo{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:8px 10px 5px}
+.profile-audio .stereo-brand,.profile-audio .stereo-spools,.profile-audio .stereo-readout>span:first-child{display:none}
+.profile-audio .stereo-screen{grid-column:2;grid-row:1;height:auto;margin:0;padding:0;border:0;background:none}
+.profile-audio .stereo-readout{font-size:10px;white-space:nowrap}
+.profile-audio .stereo-keys{grid-column:1;grid-row:1;display:flex;gap:6px;margin:0}
+.profile-audio .stereo-keys button,.profile-audio .stereo-keys .stereo-play{min-height:34px;height:34px;padding:6px 10px;font-size:12px;flex:0 0 auto}
+.profile-audio .stereo-play .transport-icon{width:10px;height:11px}
+.profile-audio .audio-seek{grid-column:1/-1;width:100%;height:12px;margin:0}
+.profile-audio .audio-voice-note{margin:5px 0 0;font-size:10px}
+.profile-audio .audio-status:empty{display:none}
