@@ -46,3 +46,5 @@
 .compact-index .gallery-masonry>*{align-self:start;height:auto}
 /* Display-only vibrancy for photographs, art, and demo footage. */
 .art-index-grid .index-thumbnail :is(img,video),.compact-index :is(#sondial,#subway-cmurfers) .index-thumbnail :is(img,video),.featured-card:not(:has(>a[href^="/research/"])) .index-thumbnail :is(img,video),.booth-page :is(img,video),img.portrait,.portrait img{filter:saturate(1.13) contrast(1.035) brightness(1.015)}
+
+@media(min-width:801px){.compact-index:is(.category-software,.category-art) .project-index-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
