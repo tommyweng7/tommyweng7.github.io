@@ -22,16 +22,20 @@ if(board){
   function draw(){
     bolts.forEach((bolt,i)=>{
       const clock=elapsed+i*1.4,phase=clock%4.2;
-      if(phase>1.3||reduced.matches){bolt.setAttribute('opacity','0');return;}
-      const cycle=Math.floor(clock/4.2),signal=signals[(cycle*7+i*9+3)%signals.length],progress=phase/1.3;
-      const start=progress*Math.max(0,signal.length-180),points=[];
-      for(let j=0;j<=14;j++){
-        const at=Math.min(signal.length,start+j*12),p=signal.path.getPointAtLength(at),q=signal.path.getPointAtLength(Math.min(signal.length,at+1));
-        const length=Math.hypot(q.x-p.x,q.y-p.y)||1,jitter=j===0||j===14?0:(j%2?1:-1)*5.2;
+      if(phase>.46||reduced.matches){bolt.setAttribute('opacity','0');return;}
+      const cycle=Math.floor(clock/4.2),signal=signals[(cycle*7+i*9+3)%signals.length],progress=phase/.46;
+      const start=progress*Math.max(0,signal.length-90),points=[];
+      // Compact QRS-like peaks with fine jitter along the circuit trace.
+      const peaks=[0,.08,-.12,.22,-.1,.05,.15,-.2,1,-.85,.22,-.08,.12,-.35,.25,-.1,.06,0,0];
+      const crackle=Math.floor(elapsed*28);
+      for(let j=0;j<peaks.length;j++){
+        const at=Math.min(signal.length,start+j*5),p=signal.path.getPointAtLength(at),q=signal.path.getPointAtLength(Math.min(signal.length,at+1));
+        const length=Math.hypot(q.x-p.x,q.y-p.y)||1;
+        const jitter=j===0||j===peaks.length-1?0:peaks[j]*5.4+Math.sin(crackle*2.3+j*4.1)*.65;
         points.push([p.x-(q.y-p.y)/length*jitter,p.y+(q.x-p.x)/length*jitter]);
       }
       bolt.setAttribute('d',points.map(([x,y],j)=>`${j?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
-      bolt.setAttribute('opacity',(Math.pow(Math.sin(progress*Math.PI),.65)*.99).toFixed(3));
+      bolt.setAttribute('opacity',(Math.pow(Math.sin(progress*Math.PI),.7)*.82).toFixed(3));
     });
     signals.forEach(signal=>{
       const distance=(elapsed*signal.speed+signal.phase*signal.length)%(signal.length+100);
