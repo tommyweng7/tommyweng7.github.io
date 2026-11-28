@@ -90,3 +90,5 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .site-footer .footer-brand{font-size:1.2rem;font-weight:700}.site-footer .footer-brand span{display:block;margin-top:6px;font-size:.875rem;font-weight:400;color:#c5d2e8}
 .site-footer .footer-links{display:flex;flex-wrap:wrap;gap:14px 24px}.site-footer .footer-meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;border-top:1px solid #435575;padding-top:18px;color:#c5d2e8;font-size:.8rem}
 @media(max-width:650px){body footer.site-footer{padding:28px 18px;margin-top:32px}.site-footer .footer-inner{grid-template-columns:1fr;gap:24px}.site-footer .footer-links{gap:18px 24px}}
+
+.art-precollege{margin-top:48px;padding-top:28px;border-top:1px solid #bcc9dc}.art-era-heading{margin-bottom:22px}.art-era-heading h2{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:0 0 10px}.art-era-heading p{margin:0;color:#40516a;font-size:1rem;line-height:1.5}
