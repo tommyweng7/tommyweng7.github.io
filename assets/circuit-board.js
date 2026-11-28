@@ -12,9 +12,27 @@ if(board){
     dot.append(halo,core);layer.append(dot);
     return {path,dot,length:path.getTotalLength(),speed:65+(i%5)*17,phase:(i*.381966)%1,reverse:i%3===0};
   });
+  const bolts=[];
+  if(document.body.classList.contains('home-page')){
+    const group=document.createElementNS('http://www.w3.org/2000/svg','g');group.setAttribute('class','circuit-bolts');board.append(group);
+    for(let i=0;i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('opacity','0');group.append(path);bolts.push(path);}
+  }
   let frame=0,last=0,elapsed=0,visible=false;
   let paused=reduced.matches||toggle?.getAttribute('aria-pressed')==='true';
   function draw(){
+    bolts.forEach((bolt,i)=>{
+      const clock=elapsed+i*3.1,phase=clock%6.8;
+      if(phase>1.05||reduced.matches){bolt.setAttribute('opacity','0');return;}
+      const cycle=Math.floor(clock/6.8),signal=signals[(cycle*7+i*9+3)%signals.length],progress=phase/1.05;
+      const start=progress*Math.max(0,signal.length-135),points=[];
+      for(let j=0;j<=14;j++){
+        const at=Math.min(signal.length,start+j*9),p=signal.path.getPointAtLength(at),q=signal.path.getPointAtLength(Math.min(signal.length,at+1));
+        const length=Math.hypot(q.x-p.x,q.y-p.y)||1,jitter=j===0||j===14?0:(j%2?1:-1)*3.8;
+        points.push([p.x-(q.y-p.y)/length*jitter,p.y+(q.x-p.x)/length*jitter]);
+      }
+      bolt.setAttribute('d',points.map(([x,y],j)=>`${j?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
+      bolt.setAttribute('opacity',(Math.sin(progress*Math.PI)*.92).toFixed(3));
+    });
     signals.forEach(signal=>{
       const distance=(elapsed*signal.speed+signal.phase*signal.length)%(signal.length+100);
       if(distance>signal.length){signal.dot.setAttribute('opacity','0');return;}
@@ -27,7 +45,7 @@ if(board){
   function tick(now){frame=0;elapsed+=Math.min((now-last)/1000||0,.05);last=now;draw();run();}
   function run(){if(!frame&&visible&&!paused&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick);}}
   function stop(){cancelAnimationFrame(frame);frame=0;}
-  function sync(){paused=reduced.matches||toggle?.getAttribute('aria-pressed')==='true';if(paused)stop();else run();}
+  function sync(){paused=reduced.matches||toggle?.getAttribute('aria-pressed')==='true';if(paused){stop();bolts.forEach(b=>b.setAttribute('opacity','0'));}else run();}
   if(toggle)new MutationObserver(sync).observe(toggle,{attributes:true,attributeFilter:['aria-pressed']});
   reduced.addEventListener('change',sync);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else run();});
