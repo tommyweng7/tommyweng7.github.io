@@ -138,3 +138,15 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 .compact-index .project-index-grid .research-list-image{aspect-ratio:4/3!important;min-height:0;height:auto}
 .compact-index .project-index-grid .research-list-image .index-thumbnail{height:100%;aspect-ratio:auto!important}
 .compact-index .project-index-grid .research-list-image .index-thumbnail :is(img,video){object-fit:contain!important}
+
+/* Medium-size booth photos, preserving each photo's proportions. */
+.sigep-booth-page .booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-grid:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:824px;gap:24px;grid-auto-rows:auto;align-items:start}
+.sigep-booth-page .booth-photo,.sigep-booth-page .booth-section>figure,.sigep-booth-page .booth-team>figure{width:100%;max-width:400px;height:auto!important;grid-column:auto!important;display:block!important}
+.sigep-booth-page .booth-photo .booth-photo-frame{height:auto!important;max-height:none;min-height:0;flex:none!important;aspect-ratio:auto;background:transparent}
+.sigep-booth-page .booth-photo-frame:not(.booth-section-crop):not(.booth-crop-team):not(.booth-crop-board) img{position:static;width:auto!important;max-width:100%!important;height:auto!important;max-height:320px!important;object-fit:contain!important;margin-inline:auto}
+.sigep-booth-page .booth-photo .booth-photo-frame:is(.booth-section-crop,.booth-crop-team,.booth-crop-board){width:min(100%,calc(var(--photo-ratio)*320px));aspect-ratio:var(--photo-ratio)!important;margin-inline:auto}
+.sigep-booth-page .booth-photo-frame:is(.booth-section-crop,.booth-crop-team,.booth-crop-board) img{max-height:none!important;object-fit:initial!important}
+.sigep-booth-page .booth-crop-team{--photo-ratio:1.2463768116}
+.sigep-booth-page .booth-crop-board{--photo-ratio:.5625817706}
+.sigep-booth-page #brotherboard .booth-crop-board img{top:-10.9464%!important;height:auto!important}
+@media(max-width:650px){.sigep-booth-page .booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-intro+.booth-section-grid,.sigep-booth-page #brotherboard>.booth-section-grid:last-child{grid-template-columns:1fr;max-width:400px}}
