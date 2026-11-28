@@ -15,9 +15,9 @@
 .recruiting-layout .profile-actions{display:block;margin-top:18px}
 .home-page .recruiting-layout .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;font-size:.875rem}
 .home-page .recruiting-layout .contact-button{font-size:.875rem;min-height:40px;padding:10px}
-.optional-audio{margin-top:20px;font-size:.875rem;color:#253a56}
+.profile-audio{margin-top:20px;font-size:.875rem;color:#253a56}
 .optional-audio summary{cursor:pointer;text-underline-offset:4px;padding-block:8px}
-.home-page .optional-audio .audio-guide{width:100%;max-width:270px;margin-top:12px!important}
+.home-page .profile-audio .audio-guide{width:100%;max-width:270px;margin-top:12px!important}
 .selected-work{min-width:0}
 .home-page .selected-work .feed-header{display:block;padding-bottom:14px;margin-bottom:18px}
 .home-page .selected-work .feed-heading{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;margin:0}
@@ -54,7 +54,7 @@ footer .guestbook-tools button{font-size:.875rem;color:#203957;border-color:#7f9
 footer .guestbook-tools button:is(:hover,:focus-visible,[aria-pressed=true]){background:#203957;color:white}
 footer .guestbook-add{background:#e3ecf6}
 @media(max-width:1100px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .recruiting-layout{grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:24px}.project-evidence dl{grid-template-columns:repeat(2,minmax(0,1fr))}.project-evidence dl>div:nth-child(3){border-left:0}.project-evidence dl>div:nth-child(n+3){border-top:1px solid #c6cfdb}}
-@media(max-width:800px){.home-page .recruiting-layout{grid-template-columns:1fr;max-width:760px;padding:24px 18px 0;gap:28px}.recruiting-layout .profile-intro{grid-template-columns:90px minmax(0,1fr);gap:18px}.recruiting-layout .portrait{width:90px}.home-page .recruiting-layout .bio{max-width:60ch}.home-page .recruiting-layout .contact-links{grid-template-columns:repeat(4,minmax(0,1fr))}.optional-audio{margin-top:10px}.home-page .masthead.masthead-legacy{padding-inline:18px}.project-decisions{grid-template-columns:1fr}footer .guestbook-tools{margin-left:0}}
+@media(max-width:800px){.home-page .recruiting-layout{grid-template-columns:1fr;max-width:760px;padding:24px 18px 0;gap:28px}.recruiting-layout .profile-intro{grid-template-columns:90px minmax(0,1fr);gap:18px}.recruiting-layout .portrait{width:90px}.home-page .recruiting-layout .bio{max-width:60ch}.home-page .recruiting-layout .contact-links{grid-template-columns:repeat(4,minmax(0,1fr))}.profile-audio{margin-top:10px}.home-page .masthead.masthead-legacy{padding-inline:18px}.project-decisions{grid-template-columns:1fr}footer .guestbook-tools{margin-left:0}}
 @media(max-width:480px){.featured-grid{grid-template-columns:1fr;gap:14px}.featured-card>a{display:grid;grid-template-columns:110px minmax(0,1fr)}.featured-card .index-thumbnail{height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid #c6cfdb}.featured-copy{padding:12px}.featured-copy h3{font-size:1.15rem}.featured-copy p{font-size:1rem}.recruiting-layout .profile-intro{grid-template-columns:64px minmax(0,1fr);gap:14px}.recruiting-layout .portrait{width:64px}.home-page .recruiting-layout .profile h2{font-size:1.75rem}.home-page .recruiting-layout .contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}.project-evidence dl{grid-template-columns:1fr}.project-evidence dl>div+div{border-left:0;border-top:1px solid #c6cfdb}.project-evidence dl>div{padding:14px}.home-page .name-legacy canvas{aspect-ratio:5/1}}
 @media(prefers-reduced-motion:reduce){.featured-card,.featured-card .index-thumbnail :is(img,video){transition:none}}
 /* Keep the introduction compact without narrowing the mobile bio. */
@@ -79,3 +79,7 @@ footer .guestbook-add{background:#e3ecf6}
 @media(max-width:650px){.table-stage-photos,.craft-stage-2 .table-stage-photos{grid-template-columns:1fr;max-width:480px}}
 
 .pae-mse-comparisons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0}.pae-mse-comparisons figure{margin:0;min-width:0}.pae-mse-comparisons img{display:block;width:100%;height:auto}.pae-mse-comparisons figcaption{font-size:.95rem;line-height:1.5;margin-top:.6rem}@media(max-width:700px){.pae-mse-comparisons{grid-template-columns:1fr}}
+
+@media(min-width:801px){.home-page .recruiting-layout .profile{position:sticky;top:76px;max-height:calc(100dvh - 92px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:auto;padding-right:6px}}
+
+@media(min-width:801px){.home-page .recruiting-layout{padding-bottom:100px}}
