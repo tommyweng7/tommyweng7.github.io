@@ -133,3 +133,8 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 
 .course-project-diagram{max-width:720px}.course-project-diagram img{display:block;width:100%;height:auto}
 
+
+/* Equal media windows keep every Programming tile in scale. */
+.compact-index .project-index-grid .research-list-image{aspect-ratio:4/3!important;min-height:0;height:auto}
+.compact-index .project-index-grid .research-list-image .index-thumbnail{height:100%;aspect-ratio:auto!important}
+.compact-index .project-index-grid .research-list-image .index-thumbnail :is(img,video){object-fit:contain!important}
