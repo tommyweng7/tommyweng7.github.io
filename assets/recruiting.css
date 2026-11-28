@@ -92,7 +92,11 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 @media(max-width:650px){body footer.site-footer{padding:28px 18px;margin-top:32px}.site-footer .footer-inner{grid-template-columns:1fr;gap:24px}.site-footer .footer-links{gap:18px 24px}}
 
 .art-precollege{margin-top:48px;padding-top:28px;border-top:1px solid #bcc9dc}.art-era-heading{margin-bottom:22px}.art-era-heading h2{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:0 0 10px}.art-era-heading p{margin:0;color:#40516a;font-size:1rem;line-height:1.5}
-/* A quiet blue aura behind SigEp Booth and Sondial. */
+/* Blue project auras, with a stronger electric-blue treatment for SigEp Booth. */
 .featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026,.featured-card:has(>a[href="/software/sondial/"]),.compact-index #sondial{box-shadow:0 0 18px 3px #5e91c634,0 0 36px 9px #7da7d415;animation:booth-aura 5s ease-in-out infinite}
 @keyframes booth-aura{0%,100%{box-shadow:0 0 18px 3px #5e91c634,0 0 36px 9px #7da7d415}50%{box-shadow:0 0 24px 5px #5e91c64a,0 0 44px 12px #7da7d420}}
 @media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026,.featured-card:has(>a[href="/software/sondial/"]),.compact-index #sondial{animation:none}}
+
+.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{position:relative;border-color:#2878ed;box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26;animation:sigep-aura 2.6s ease-in-out infinite}
+@keyframes sigep-aura{0%,100%{box-shadow:0 0 0 2px #388bffb3,0 0 16px 5px #2478f58c,0 0 38px 12px #3488ff59,0 0 64px 20px #4c9aff26}50%{box-shadow:0 0 0 2px #2478f5e6,0 0 22px 7px #2478f5b3,0 0 46px 16px #3488ff73,0 0 76px 24px #4c9aff38}}
+@media(prefers-reduced-motion:reduce){.featured-card:has(>a[href="/art/evolution-of-music-booth-2026/"]),.compact-index #evolution-of-music-booth-2026{animation:none}}
