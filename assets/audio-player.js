@@ -6,6 +6,7 @@ const seek = document.querySelector('.audio-seek');
 const status = document.querySelector('.audio-status');
 let started = false;
 let inlineVisible = true;
+let userControlled = false;
 
 const formatTime = seconds => {
   const value = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
@@ -44,6 +45,7 @@ function updatePlayback() {
 }
 
 async function togglePlayback() {
+  userControlled = true;
   if (!audio.paused) {
     audio.pause();
     return;
@@ -60,10 +62,12 @@ async function togglePlayback() {
 
 toggles.forEach(button => button.addEventListener('click', togglePlayback));
 document.querySelector('[data-audio-restart]').addEventListener('click', () => {
+  userControlled = true;
   audio.currentTime = 0;
   updatePlayback();
 });
 document.querySelector('[data-audio-stop]').addEventListener('click', () => {
+  userControlled = true;
   audio.pause();
   audio.currentTime = 0;
   started = false;
@@ -76,6 +80,7 @@ seek.addEventListener('input', () => {
 });
 
 audio.addEventListener('play', () => {
+  try { sessionStorage.setItem('tommy-audio-tour-played', 'true'); } catch {}
   started = true;
   guide.classList.add('has-listened');
   toggles.forEach(button => button.classList.add('has-listened'));
@@ -105,3 +110,24 @@ if ('IntersectionObserver' in window) {
   }, {threshold: [0, .65, 1], rootMargin: '-68px 0px 0px'}).observe(guide);
 }
 updatePlayback();
+
+// Start after the opening montage; keep explicit playback controls if sound is blocked.
+async function autoplayTour() {
+  if (userControlled || !audio.paused || audio.ended) return;
+  try { if (sessionStorage.getItem('tommy-audio-tour-played')) return; } catch {}
+  try {
+    await audio.play();
+  } catch (error) {
+    if (error.name === 'NotAllowedError') {
+      status.textContent = 'Press Play Me to start the audio tour.';
+    } else if (error.name !== 'AbortError') {
+      status.textContent = 'The guide could not play. Please try again.';
+    }
+    updatePlayback();
+  }
+}
+if (document.documentElement.dataset.projectIntro) {
+  document.addEventListener('portfolio-intro-complete', autoplayTour, {once: true});
+} else {
+  autoplayTour();
+}
