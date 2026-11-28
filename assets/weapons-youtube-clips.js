@@ -23,7 +23,7 @@ document.querySelectorAll('[data-youtube-clip]').forEach(tile=>{
    playerVars:{start,end,autoplay:reduced.matches?0:1,mute:1,controls:1,playsinline:1,rel:0,origin:location.origin},
    events:{
     onReady:({target})=>{tile.classList.add('is-ready');const frame=target.getIframe();frame.title=tile.dataset.clipTitle;frame.referrerPolicy='strict-origin-when-cross-origin';target.mute();if(visible&&!reduced.matches)target.loadVideoById(excerpt);else target.cueVideoById(excerpt);},
-    onStateChange:({data,target})=>{if(data===YT.PlayerState.ENDED){if(visible&&!reduced.matches)target.loadVideoById(excerpt);else target.cueVideoById(excerpt);}else if(data===YT.PlayerState.CUED&&visible&&!reduced.matches)target.playVideo();else if(data===YT.PlayerState.PLAYING&&!visible)target.pauseVideo();},
+    onStateChange:({data,target})=>{if(data===YT.PlayerState.PLAYING)target.mute();if(data===YT.PlayerState.ENDED){if(visible&&!reduced.matches)target.loadVideoById(excerpt);else target.cueVideoById(excerpt);}else if(data===YT.PlayerState.CUED&&visible&&!reduced.matches)target.playVideo();else if(data===YT.PlayerState.PLAYING&&!visible)target.pauseVideo();},
     onError:()=>{tile.classList.add('has-error');tile.querySelector('.youtube-placeholder').textContent='Open the original video below to watch this excerpt.';}
    }
   });
