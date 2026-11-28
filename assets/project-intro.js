@@ -15,13 +15,22 @@
  Promise.race([loaded,new Promise(resolve=>setTimeout(resolve,450))]).then(()=>{
   if(done)return;
   const tiles=[...overlay.querySelectorAll('.project-intro-tile')];
+  const hold=2400;
   tiles.forEach((tile,i)=>{
-   const x=Number(tile.dataset.x),y=Number(tile.dataset.y),base=getComputedStyle(tile).transform;
-   const dx=x|| (i===4?-.2:.15),dy=y||(x<0?-.35:.4);
-   const out=`translate(calc(-50% + ${dx*115}vw),calc(-50% + ${dy*120}vh)) rotate(${(x||1)*(18+i*3)}deg) scale(.72)`;
-   animations.push(tile.animate([{transform:base,opacity:1,offset:0},{transform:base,opacity:1,offset:.4},{transform:out,opacity:0,offset:1}],{duration:2200+i*24,easing:'cubic-bezier(.55,0,.3,1)',fill:'forwards'}));
+   const row=Math.floor(i/3),direction=row===1?1:-1;
+   const base=getComputedStyle(tile).transform;
+   const matrix=new DOMMatrixReadOnly(base);
+   // Each row unlocks slightly, then all three tiles travel on the same rail.
+   const unlocked=`translate(${matrix.m41+direction*16}px,${matrix.m42+(row-1)*14}px)`;
+   const out=`translate(${matrix.m41+direction*(innerWidth+420)}px,${matrix.m42+(row-1)*14}px)`;
+   animations.push(tile.animate([
+    {transform:base,opacity:1,offset:0},
+    {transform:unlocked,opacity:1,offset:.2,easing:'cubic-bezier(.65,0,.25,1)'},
+    {transform:out,opacity:1,offset:.88},
+    {transform:out,opacity:0,offset:1}
+   ],{delay:hold+row*90,duration:1350,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}));
   });
-  const fade=overlay.animate([{opacity:1,offset:0},{opacity:1,offset:.66},{opacity:0,offset:1}],{duration:2500,fill:'forwards'});animations.push(fade);fade.finished.then(finish).catch(()=>{});
+  const fade=overlay.animate([{opacity:1},{opacity:0}],{delay:hold+850,duration:1050,fill:'forwards'});animations.push(fade);fade.finished.then(finish).catch(()=>{});
  });
- setTimeout(finish,3800);
+ setTimeout(finish,6000);
 })();
