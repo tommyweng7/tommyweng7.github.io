@@ -1,5 +1,5 @@
 import {glyphs,advances} from './lettering.js';
-import {clamp,projectPoint,flagPoint} from './name-motion.js?v=firm-2';
+import {clamp,projectPoint,flagPoint} from './name-motion.js?v=flag-ripple-3';
 
 const canvas=document.getElementById('name-canvas');
 const name=canvas.closest('.name');
@@ -22,7 +22,7 @@ for(const letter of 'TOMMY WENG'){
   advance+=advances[letter];
 }
 const wordWidth=advance-32;
-let width=0,height=0,frame=0,last=0,start=0,intro=reduced.matches?1:0;
+let width=0,height=0,frame=0,last=0,start=0,wavePhase=0,intro=reduced.matches?1:0;
 let curl=0,velocity=0,target=0,pointerY=.5,pointerX=.5,hoverX=.5,hoverY=.5,hovered=false,scrollDepth=0,scrollTarget=0;
 const duration=3000;
 const scrollText=[...document.querySelectorAll('.scroll-text')].map(element=>({element,anchor:element.parentElement,top:0,depth:0,target:0}));
@@ -32,13 +32,13 @@ function draw(){
   ctx.clearRect(0,0,width,height);
   ctx.fillStyle=getComputedStyle(canvas).color;
   // Fixed bounds keep the far edge still during hover.
-  const sx=(width-6)/2.4,sy=(height-26)/1.46;
+  const sx=(width-6)/2.4,sy=(height-26)/1.65;
   for(const shape of shapes){
     ctx.beginPath();
     for(const path of shape){
       path.forEach((point,i)=>{
         const base=projectPoint(point,wordWidth,intro,0,pointerY,scrollDepth);
-        const [x,y]=flagPoint(base,point[0]/wordWidth,(1000-point[1])/1000,hoverX,hoverY,curl);
+        const [x,y]=flagPoint(base,point[0]/wordWidth,(1000-point[1])/1000,hoverX,hoverY,curl,wavePhase);
         const px=width/2+x*sx,py=height/2+y*sy;
         i?ctx.lineTo(px,py):ctx.moveTo(px,py);
       });
@@ -50,12 +50,13 @@ function draw(){
 }
 function tick(now){
   const dt=Math.min((now-last)/1000||1/60,1/30);last=now;
+  if(!reduced.matches)wavePhase+=dt*5.2;
   if(!start)start=now;
   const t=clamp((now-start)/duration,0,1);
   intro=reduced.matches?1:t*t*(3-2*t);
   if(reduced.matches){curl=target=velocity=0;}
   else {
-    curl+=(target-curl)*(1-Math.exp(-dt/.22));
+    curl+=(target-curl)*(1-Math.exp(-dt/.13));
     if(Math.abs(target-curl)<.00005)curl=target;
   }
   const ease=1-Math.exp(-dt/.12);
@@ -69,7 +70,7 @@ function tick(now){
     if(Math.abs(item.target-item.depth)>.0001)scrolling=true;
   }
   draw();
-  if(!reduced.matches&&(t<1||curl!==target||velocity!==0||scrolling||Math.abs(pointerX-hoverX)>.0001||Math.abs(pointerY-hoverY)>.0001))frame=requestAnimationFrame(tick);
+  if(!reduced.matches&&(t<1||hovered||curl!==target||velocity!==0||scrolling||Math.abs(pointerX-hoverX)>.0001||Math.abs(pointerY-hoverY)>.0001))frame=requestAnimationFrame(tick);
   else frame=0;
 }
 function run(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick);}}

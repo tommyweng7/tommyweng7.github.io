@@ -37,11 +37,11 @@ export function springStep(value,velocity,target,dt){
   return [value,velocity];
 }
 
-// A restrained local fold: no traveling wave or oscillating displacement.
-export function flagPoint([x,y],u,v,px,py,strength){
+// A broad traveling ripple follows the pointer like a waving flag.
+export function flagPoint([x,y],u,v,px,py,strength,phase=0){
   if(strength<.00001)return [x,y];
   const dx=u-px,dy=v-py;
-  const envelope=Math.exp(-dx*dx/.04-dy*dy/.8);
-  const crease=Math.sin(dx*10)*envelope;
-  return [x+strength*.007*envelope*Math.sin(dx*9),y+strength*.045*crease];
+  const envelope=Math.exp(-dx*dx/.15-dy*dy/1.2);
+  const wave=Math.sin(dx*15-phase)*.12+Math.sin(dx*27-phase*1.35)*.025;
+  return [x+strength*.022*envelope*Math.sin(dx*12-phase*.8),y+strength*envelope*wave];
 }
