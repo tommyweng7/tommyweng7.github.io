@@ -34,3 +34,15 @@
 @media(max-width:800px){.compact-index{padding:18px 16px 0!important}.compact-index .project-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compact-index .research-list-card>a>div:last-child,.compact-index .booth-card>a>div:last-child,.compact-index .paintings-section header{padding:10px}.compact-index :is(.research-list-card,.booth-card,.paintings-section) h2{font-size:1.125rem}}
 @media(max-width:350px){.compact-index .project-index-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.compact-index .index-thumbnail img,.compact-index :is(.research-list-card,.booth-card,.paintings-section){transition:none}.compact-index :is(.research-list-card,.booth-card):hover{transform:none}}
+/* Let portrait subjects determine their thumbnail shape and keep captions below. */
+.compact-index #tiki-lounge .index-thumbnail{aspect-ratio:3/4}
+.compact-index #silver-plane .index-thumbnail{aspect-ratio:53/65}
+.compact-index :is(#tiki-lounge,#silver-plane) .index-thumbnail img{object-fit:cover}
+.compact-index #subway-cmurfers .research-list-image{aspect-ratio:4/5}
+.compact-index #weapons-wall .index-thumbnail{aspect-ratio:7/8}
+.compact-index .project-index-grid{align-items:start}
+.compact-index :is(.research-list-card,.booth-card)>a{height:auto}
+.compact-index .project-index-grid.gallery-masonry{grid-auto-rows:8px}
+.compact-index .gallery-masonry>*{align-self:start;height:auto}
+/* Display-only vibrancy for photographs, art, and demo footage. */
+.art-index-grid .index-thumbnail :is(img,video),.compact-index :is(#sondial,#subway-cmurfers) .index-thumbnail :is(img,video),.featured-card:not(:has(>a[href^="/research/"])) .index-thumbnail :is(img,video),.booth-page :is(img,video),img.portrait,.portrait img{filter:saturate(1.13) contrast(1.035) brightness(1.015)}
