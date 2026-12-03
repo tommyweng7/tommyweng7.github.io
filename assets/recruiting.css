@@ -139,3 +139,6 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 @media(max-width:480px){.featured-grid .featured-card>a{align-items:start}.featured-grid .featured-card .index-thumbnail{align-self:start;border-bottom:1px solid #c6cfdb}}
 
 .home-page .feed-header .homepage-editor-note{color:#b82d38!important;font-size:.875rem;line-height:1.5;max-width:65ch;margin:12px 0 0}.homepage-editor-note>span{font-weight:700;font-size:1.15em}
+
+/* Preserve the full portrait frame of the cuckoo alarm thumbnail. */
+.compact-index .project-index-grid #aviary-light-valve-cuckoo-alarm .index-thumbnail{aspect-ratio:400/711!important}
