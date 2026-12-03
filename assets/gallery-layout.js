@@ -7,7 +7,7 @@ document.querySelectorAll('.compact-index .project-index-grid').forEach(grid=>{
   cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{
    const style=getComputedStyle(grid),row=parseFloat(style.gridAutoRows),gap=parseFloat(style.rowGap)||0;
    if(!Number.isFinite(row)||row<=0)return;
-   for(const card of cards){const height=card.getBoundingClientRect().height;card.style.gridRowEnd=`span ${Math.max(1,Math.ceil((height+gap)/(row+gap)))}`;}
+   for(const card of cards){const height=card.getBoundingClientRect().height+(parseFloat(getComputedStyle(card).marginBottom)||0);card.style.gridRowEnd=`span ${Math.max(1,Math.ceil((height+gap)/(row+gap)))}`;}
   });
  };
  const observer=new ResizeObserver(layout);cards.forEach(card=>observer.observe(card));
