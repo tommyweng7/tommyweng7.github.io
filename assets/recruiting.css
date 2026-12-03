@@ -159,3 +159,6 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 
 /* Reduce the booth card while keeping its two-column placement. */
 @media(min-width:351px){.compact-index .art-index-grid #evolution-of-music-booth-2026{width:75%;justify-self:start}}
+
+/* Compact the tall cuckoo card without cropping its GIF. */
+.compact-index .art-index-grid #aviary-light-valve-cuckoo-alarm{width:85%;justify-self:start}
