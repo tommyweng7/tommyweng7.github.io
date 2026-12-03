@@ -140,25 +140,20 @@ body footer.site-footer{display:block;width:100%;max-width:none;margin:56px 0 0;
 
 .home-page .feed-header .homepage-editor-note{color:#b82d38!important;font-size:.875rem;line-height:1.5;max-width:65ch;margin:12px 0 0}.homepage-editor-note>span{font-weight:700;font-size:1.15em}
 
-/* Preserve the full portrait frame of the cuckoo alarm thumbnail. */
-.compact-index .project-index-grid #aviary-light-valve-cuckoo-alarm .index-thumbnail{aspect-ratio:400/711!important}
-
-/* Give the artwork its natural portrait shape and feature the booth. */
-.compact-index .project-index-grid :is(#tiki-lounge,#woodworking-table) .index-thumbnail{aspect-ratio:3/4!important}
-.compact-index .project-index-grid #silver-plane .index-thumbnail{aspect-ratio:53/65!important}
-.compact-index .project-index-grid #evolution-of-music-booth-2026 .index-thumbnail{aspect-ratio:646/520!important}
-.compact-index .project-index-grid :is(#tiki-lounge,#silver-plane,#woodworking-table,#evolution-of-music-booth-2026) .index-thumbnail img{object-fit:cover!important}
-@media(min-width:351px){.compact-index .project-index-grid #evolution-of-music-booth-2026{grid-column:span 2}}
-
-/* Pack mixed-size art cards into the available gaps. */
-.compact-index .art-index-grid.gallery-masonry{grid-auto-flow:row dense;grid-auto-rows:1px;row-gap:0}
-.compact-index .art-index-grid.gallery-masonry>article{margin-bottom:20px}
-.compact-index .art-index-grid #cmu-minor-display .index-thumbnail{aspect-ratio:16/9!important}
-@media(min-width:801px){.compact-index .art-index-grid #cmu-minor-display{grid-column:span 2}}
-@media(max-width:800px){.compact-index .art-index-grid.gallery-masonry>article{margin-bottom:12px}}
-
-/* Reduce the booth card while keeping its two-column placement. */
-@media(min-width:351px){.compact-index .art-index-grid #evolution-of-music-booth-2026{width:75%;justify-self:start}}
-
-/* Compact the tall cuckoo card without cropping its GIF. */
-.compact-index .art-index-grid #aviary-light-valve-cuckoo-alarm{width:85%;justify-self:start}
+/* Edge-to-edge thumbnails and evenly packed art cards. */
+.compact-index .project-index-grid .index-thumbnail :is(img,video),.featured-grid .featured-card .index-thumbnail :is(img,video){object-fit:cover!important}
+.compact-index .art-index-grid.gallery-masonry{grid-auto-flow:row dense;grid-auto-rows:1px;row-gap:0;column-gap:20px}
+.compact-index .art-index-grid.gallery-masonry>article{width:100%;grid-column:auto;justify-self:stretch;margin-bottom:20px}
+@media(max-width:800px){.compact-index .art-index-grid.gallery-masonry{column-gap:12px}.compact-index .art-index-grid.gallery-masonry>article{margin-bottom:12px}}
+.compact-index .art-index-grid #aviary-light-valve-cuckoo-alarm .index-thumbnail{aspect-ratio:400/711!important}
+.compact-index .art-index-grid #cmu-minor-display .index-thumbnail{aspect-ratio:960/540!important}
+.compact-index .art-index-grid #fish-sculpture .index-thumbnail{aspect-ratio:800/600!important}
+.compact-index .art-index-grid #woodworking-table .index-thumbnail{aspect-ratio:600/800!important}
+.compact-index .art-index-grid [id="3d-character-animation"] .index-thumbnail{aspect-ratio:640/484!important}
+.compact-index .art-index-grid #evolution-of-music-booth-2026 .index-thumbnail{aspect-ratio:646/520!important}
+.compact-index .art-index-grid #tiki-lounge .index-thumbnail{aspect-ratio:600/800!important}
+.compact-index .art-index-grid #silver-plane .index-thumbnail{aspect-ratio:530/650!important}
+.compact-index .art-index-grid #flying-donut .index-thumbnail{aspect-ratio:960/720!important}
+.compact-index .art-index-grid #weapons-wall .index-thumbnail{aspect-ratio:1400/1600!important}
+.compact-index .art-index-grid #winter-animation .index-thumbnail{aspect-ratio:600/494!important}
+.compact-index .art-index-grid #squishy-head .index-thumbnail{aspect-ratio:640/360!important}
